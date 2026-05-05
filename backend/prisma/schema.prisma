@@ -1,0 +1,73 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Pet {
+  id              String            @id @default(uuid())
+  name            String
+  breed           String
+  age             Int
+  imageUrl        String
+  createdAt       DateTime          @default(now())
+  adoptionRequests AdoptionRequest[]
+}
+
+model AdoptionRequest {
+  id        String   @id @default(uuid())
+  petId     String
+  pet       Pet      @relation(fields: [petId], references: [id])
+  userName  String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id            String   @id @default(uuid())
+  serviceType   String   // Pharmacy, Cloths
+  itemName      String
+  userName      String
+  email         String
+  paymentMethod String   @default("Cash on Delivery")
+  createdAt     DateTime @default(now())
+}
+
+model HaircutBooking {
+  id        String   @id @default(uuid())
+  breed     String
+  style     String
+  charge    Float
+  userName  String
+  email     String
+  createdAt DateTime @default(now())
+}
+
+model Subscriber {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}

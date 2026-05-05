@@ -1,0 +1,16 @@
+# Dependencies
+**/node_modules
+**/dist
+**/.next
+
+# Database
+**/dev.db
+**/dev.db-journal
+
+# Environment
+**/.env
+**/.env.local
+
+# System
+.DS_Store
+Thumbs.db
